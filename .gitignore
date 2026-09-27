@@ -1,10 +1,15 @@
-_site
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies and build artifacts
+node_modules/
+dist/
+
+# Logs and editor files
+*.log
+.idea/
+.vscode/
 .DS_Store
-.jekyll
-.jekyll-metadata
-.bundle
-.sass-cache
-Gemfile
-Gemfile.lock
-node_modules
-package.json
+Thumbs.db
