@@ -7,25 +7,56 @@
   <meta name="description" content="Geon Choi, Ph.D. student at AIDAS Lab, Seoul National University. Research on vector databases, efficient retrieval and embodied AI.">
   <meta name="theme-color" content="#d7f6ff">
   <link rel="canonical" href="https://marsman13.github.io/">
-  <script src="app.js"></script>
-  <script defer src="motion.js"></script>
-  <script defer src="optics.js"></script>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="themes.css">
+  <script>
+    // Select and preload only one panorama before CSS. The page never waits on a script request.
+    (() => {
+      const themes = window.stylesById = {
+        aero:   ["Frutiger Aero", "#d6f7ff"],
+        retro:  ["Retro Webcore", "#17143f"],
+        glitch: ["Glitch Art", "#000000"],
+        acid:   ["Acid Graphics", "#ceff00"],
+        holo:   ["Holographic Graphics", "#040310"],
+        y2k:    ["Y2K Futurism", "#edf2ff"]
+      };
+      const root = document.documentElement;
+      const key = "gc:lastStyle";
+      let last;
+      try { last = sessionStorage.getItem(key); } catch { /* Private browsing */ }
+      const pool = Object.keys(themes).filter(id => id !== last);
+      const requested = new URL(location.href).searchParams.get("theme");
+      const reload = performance.getEntriesByType("navigation")[0]?.type === "reload";
+
+      function apply(id) {
+        root.dataset.theme = id;
+        document.querySelector('meta[name="theme-color"]').content = themes[id][1];
+        try { sessionStorage.setItem(key, id); } catch { /* Storage is optional. */ }
+      }
+      apply(!reload && Object.hasOwn(themes, requested) ? requested : pool[Math.floor(Math.random() * pool.length)]);
+
+      const preload = document.createElement("link");
+      preload.rel = "preload";
+      preload.as = "image";
+      preload.href = "assets/" + root.dataset.theme + ".webp?v=visions1";
+      document.head.append(preload);
+    })();
+  </script>
+  <noscript><style>*,*::before,*::after { animation:none!important }</style></noscript>
+  <script defer src="app.js?v=visions1"></script>
+  <script defer src="motion.js?v=visions1"></script>
+  <script defer src="optics.js?v=visions1"></script>
+  <script defer src="figures.js?v=visions1"></script>
+  <link rel="stylesheet" href="style.css?v=visions1">
+  <link rel="stylesheet" href="themes.css?v=visions1">
 </head>
 <body id="top">
   <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
     <symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 6h2c6 0 9 12 15 12h3m-4-4 4 4-4 4M2 18h2c2 0 4-2 5-4m6-6q2-2 4-2h3m-4-4 4 4-4 4"/></symbol>
-    <symbol id="spark" viewBox="0 0 40 40"><path fill="currentColor" d="M20 0C22 16 24 18 40 20 24 22 22 24 20 40 18 24 16 22 0 20 16 18 18 16 20 0Z"/></symbol>
   </svg>
   <a class="skip" href="#research">Skip to research</a>
   <header class="mast">
     <div class="wrap bar">
-      <a href="#top" class="brand" aria-label="Geon Choi home">
-        <i aria-hidden="true"></i>Geon Choi
-      </a>
       <nav aria-label="Main">
         <a href="#research">Research</a>
         <a href="#about">About</a>
@@ -33,51 +64,45 @@
       </nav>
       <button class="picker" type="button" data-picker aria-haspopup="dialog" aria-controls="themes" hidden>
         <svg class="ic" aria-hidden="true"><use href="#shuffle"/></svg>
-        <span></span>
+        <span></span><b>Styles</b>
         <svg class="ic caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
       </button>
     </div>
   </header>
   <main>
     <section class="hero" aria-labelledby="name">
-      <div class="wrap stage">
-        <div class="art" aria-hidden="true">
-          <div class="filebar">desktop.bmp <i>✦</i></div>
-          <div class="artwork"></div>
-          <svg class="flare f1"><use href="#spark"/></svg><svg class="flare f2"><use href="#spark"/></svg>
-          <div class="orbit"></div>
-        </div>
-        <div class="identity">
-          <p class="role"><i aria-hidden="true"></i>AI Systems Researcher</p>
-          <h1 id="name"><span>Geon</span> <span>Choi</span></h1>
-        </div>
-        <div class="intro">
-          <p>I’m a Ph.D. student at <strong>AIDAS Lab, Seoul National University.</strong> I study vector search and embodied AI.</p>
-          <div class="actions">
-            <a class="cta" href="#research">View research <svg class="ic" aria-hidden="true"><use href="#down"/></svg></a>
-            <a class="cta secondary" href="https://github.com/MarsMan13">GitHub <svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></a>
-          </div>
-        </div>
-        <div class="ornament" aria-hidden="true">
-          <svg class="smile" viewBox="0 0 100 100">
-            <circle cx="50" cy="50" r="46" stroke="currentColor" stroke-width="5" fill="none"/>
-            <ellipse cx="35" cy="38" rx="5" ry="13" fill="currentColor"/>
-            <ellipse cx="65" cy="38" rx="5" ry="13" fill="currentColor"/>
-            <path d="M19 54q31 51 62 0M15 56l9-5m52 0 9 5" fill="none" stroke="currentColor" stroke-width="5"/>
-          </svg>
-          <i></i><span>Seoul, KR</span><time></time>
-        </div>
+      <div class="art" aria-hidden="true">
+        <div class="artwork"></div>
+        <div class="orbit"><i></i><i></i><i></i></div>
+        <div class="scan"></div>
+      </div>
+      <div class="identity">
+        <div class="filebar" aria-hidden="true">MarsMan13.exe <i></i></div>
+        <h1 id="name" aria-label="Geon Choi"><span data-word="Geon">Geon</span> <span data-word="Choi">Choi</span></h1>
+        <p class="role">AI Systems Researcher</p>
+        <div class="specimen" aria-hidden="true"></div>
+      </div>
+      <div class="dock">
+        <a class="descend" href="#research" aria-label="Scroll to research">
+          <svg class="ic" aria-hidden="true"><use href="#down"/></svg>
+          <span>AIDAS Lab <i></i> SNU</span>
+        </a>
+        <div class="ornament"><span>Seoul, KR</span><time></time></div>
+        <button type="button" class="pause" aria-label="Pause motion" title="Pause motion" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M5 4h5v16H5zm9 0h5v16h-5z"/><path class="play" d="M6 3v18l15-9z"/></svg>
+        </button>
       </div>
     </section>
     <section class="research wrap" id="research" aria-labelledby="research-title">
       <div class="section-head">
-        <h2 id="research-title">Selected research</h2>
+        <h2 id="research-title">Research</h2>
         <a class="scholar link" href="https://scholar.google.com/citations?user=r9V4MNkAAAAJ">Google Scholar <svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
       <div class="papers" id="publications">
         <article id="hvmap">
+          <div class="figure" aria-hidden="true"></div>
           <div class="paper-heading">
-            <p class="venue">arXiv · 2026</p>
+            <p class="venue">VLDB 2027</p>
             <h3>HVMap</h3>
           </div>
           <p class="summary">Search across vector databases that use different embedding models without rebuilding their indexes.</p>
@@ -97,6 +122,7 @@
           </details>
         </article>
         <article id="chat">
+          <div class="figure" aria-hidden="true"></div>
           <div class="paper-heading">
             <p class="venue">ACM SIGMOD 2027</p>
             <h3>CHAT</h3>
@@ -118,6 +144,7 @@
           </details>
         </article>
         <article id="dynin">
+          <div class="figure" aria-hidden="true"></div>
           <div class="paper-heading">
             <p class="venue">NeurIPS 2026</p>
             <h3>Dynin-Robotics</h3>
@@ -140,9 +167,11 @@
         </article>
       </div>
     </section>
+    <div class="horizon" aria-hidden="true"></div>
     <div class="end wrap">
       <section id="about" aria-labelledby="about-title">
         <h2 id="about-title">About me</h2>
+        <p>I’m a Ph.D. student at <strong>AIDAS Lab, Seoul National University.</strong> I study vector search and embodied AI.</p>
         <p>I look for patterns in how AI systems use time, memory and data. My current work focuses on vector databases and approximate nearest-neighbor search. I’m also interested in software reliability and adaptive ML infrastructure.</p>
         <p>Before joining Seoul National University, I earned a B.S. in Computer Science and Engineering from Sogang University.</p>
       </section>
@@ -150,6 +179,7 @@
         <h2 id="contact-title">Contact</h2>
         <a class="link mail" href="mailto:cds06126@snu.ac.kr">cds06126@snu.ac.kr <svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></a>
         <div class="links">
+          <a href="https://github.com/MarsMan13">GitHub ↗</a>
           <a href="https://orcid.org/0009-0000-3094-3083">ORCID ↗</a>
           <button type="button" class="copy" hidden>Copy email</button>
         </div>

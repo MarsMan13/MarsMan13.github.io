@@ -4,7 +4,7 @@
 
 ## Edit content
 
-Edit [index.html](index.html) once for all six layouts. The profile is in the hero and the About and Contact sections. Each research entry is a single article under `#publications` with direct paper and code links. The study details include the full citation, approach, results and additional resources. Give new articles distinct IDs.
+Edit [index.html](index.html) once for all six layouts. The opening scene, About and Contact share one document. Each research entry is a single article under `#publications` with direct paper and code links. The study details include the full citation, approach, results and additional resources. Give new articles distinct IDs.
 
 The HTML remains readable with JavaScript disabled. No build step, analytics, external fonts or third-party runtime is required.
 
@@ -12,7 +12,7 @@ The HTML remains readable with JavaScript disabled. No build step, analytics, ex
 
 Serve the repository root with any local HTTP server, for example `python -m http.server 8000 --bind 127.0.0.1`. Opening the HTML directly uses CSS in place of the WebGL texture layer.
 
-An ordinary visit picks a random style. Where session storage is available, the last style in this tab is excluded. A link below opens a specific design. Reloading resumes random selection. The header picker preserves open research details.
+An ordinary visit picks a random style. Where session storage is available, the last style in this tab is excluded. A link below opens a specific design. Reloading resumes random selection. The header picker preserves open research details. The pause button stops the scene, typography, cursor trails and paper sketches. System reduced motion disables those effects automatically.
 
 | Style | Link |
 | --- | --- |
@@ -27,9 +27,11 @@ An ordinary visit picks a random style. Where session storage is available, the 
 
 - [style.css](style.css) controls shared typography, layout, the style dialog, transitions and printing.
 - [themes.css](themes.css) defines the six layouts, including their mobile breakpoints.
-- [app.js](app.js) selects the initial style before rendering, controls the dialog and handles email copying and Seoul time.
+- [app.js](app.js) controls the dialog, motion toggle, email copying and Seoul time. The short script in the HTML picks a style before CSS loads.
 - [motion.js](motion.js) adds pointer movement, bubbles and pixel trails to the artwork.
-- [optics.js](optics.js) adds short-lived WebGL 2 effects on supported devices. The GPU rendering loop stops when motion settles. Reduced motion disables pointer effects and transitions.
+- [optics.js](optics.js) runs one WebGL 2 shader for the active panorama. It responds to mouse and touch, suspends on scroll or tab changes and falls back to CSS if the graphics context is unavailable.
+- [figures.js](figures.js) projects three original 3D sketches onto the paper list. The sketches are hidden on small screens.
+- Update the version query on changed assets in the HTML, CSS and JS together when publishing to avoid reusing stale cached resources.
 - [ASSETS.md](ASSETS.md) lists visual references, original generation prompts and font licensing.
 
 ## Release checks
