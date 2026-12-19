@@ -1,47 +1,37 @@
-# Geon Choi — Research Portfolio
+# Geon Choi — research portfolio
 
-An experimental, static research portfolio designed for `https://marsman13.github.io/`.
+[Live website](https://marsman13.github.io/) · Static HTML, CSS and JavaScript on GitHub Pages.
 
-## Publish on GitHub Pages
+## Edit content
 
-1. Create a public repository named `MarsMan13.github.io`.
-2. Put the contents of this directory at the repository root.
-3. Open **Settings → Pages**.
-4. Select **Deploy from a branch**, then `main` and `/(root)`.
-5. Save. GitHub will publish the site at `https://marsman13.github.io/`.
+Edit [index.html](index.html) once for all six layouts. The profile is in the hero and the About and Contact sections. Each research entry is a single article under `#publications` with direct paper and code links. The study details include the full citation, approach, results and additional resources. Give new articles distinct IDs.
 
-No build step or package installation is required.
+The HTML remains readable with JavaScript disabled. No build step, analytics, external fonts or third-party runtime is required.
 
-## Update content
+## Preview
 
-Profile data, project details, external links, and analytics configuration live in `data/content.js`. Visible editorial copy also appears in `index.html` so the page remains search-friendly.
+Serve the repository root with any local HTTP server, for example `python -m http.server 8000 --bind 127.0.0.1`. Opening the HTML directly uses CSS in place of the WebGL texture layer.
 
-The project currently omits a CV because no public CV file or URL was provided. Add the PDF to `assets/` and link it only when the final file is ready.
+An ordinary visit picks a random style. Where session storage is available, the last style in this tab is excluded. A link below opens a specific design. Reloading resumes random selection. The header picker preserves open research details.
 
-## Analytics
+| Style | Link |
+| --- | --- |
+| Frutiger Aero | [Preview](https://marsman13.github.io/?theme=aero) |
+| Retro Webcore | [Preview](https://marsman13.github.io/?theme=retro) |
+| Glitch Art | [Preview](https://marsman13.github.io/?theme=glitch) |
+| Acid Graphics | [Preview](https://marsman13.github.io/?theme=acid) |
+| Holographic Graphics | [Preview](https://marsman13.github.io/?theme=holo) |
+| Y2K Futurism | [Preview](https://marsman13.github.io/?theme=y2k) |
 
-Analytics is intentionally disabled until a real tracking ID is available. To enable Google Analytics 4, edit the final block in `data/content.js`:
+## Files and behavior
 
-```js
-analytics: {
-  provider: "ga4",
-  siteId: "G-YOURMEASUREMENTID"
-}
-```
+- [style.css](style.css) controls shared typography, layout, the style dialog, transitions and printing.
+- [themes.css](themes.css) defines the six layouts, including their mobile breakpoints.
+- [app.js](app.js) selects the initial style before rendering, controls the dialog and handles email copying and Seoul time.
+- [motion.js](motion.js) adds pointer movement, bubbles and pixel trails to the artwork.
+- [optics.js](optics.js) adds short-lived WebGL 2 effects on supported devices. The GPU rendering loop stops when motion settles. Reduced motion disables pointer effects and transitions.
+- [ASSETS.md](ASSETS.md) lists visual references, original generation prompts and font licensing.
 
-The site does not transmit analytics data while these values are empty.
+## Release checks
 
-## Local preview
-
-Serve the directory with any static HTTP server. Opening `index.html` directly may work, but an HTTP server gives the closest match to GitHub Pages.
-
-## Design and accessibility
-
-- Custom WebGL field with no external runtime dependencies
-- Keyboard-accessible navigation and project dialog
-- Responsive layouts for mobile and desktop
-- `prefers-reduced-motion` support
-- Static fallback if WebGL is unavailable
-- All research content remains real HTML; the canvas is decorative and hidden from assistive technology
-
-The MapleStory music reference was not used because no redistribution license was supplied. The site is silent by default.
+Check the six links on desktop and mobile. Open all study details with a keyboard, change styles, check the selected style and confirm the expanded content is preserved. Test refresh, reduced motion and the no-JavaScript view. Publish the checked tree to the root of the `master` branch and verify the resulting Pages build.

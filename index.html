@@ -1,242 +1,175 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#060606" />
-    <meta name="description" content="Geon Choi is an AI systems researcher building efficient, adaptive, and reliable intelligent systems." />
-    <meta name="author" content="Geon Choi" />
-    <link rel="canonical" href="https://marsman13.github.io/" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23060606'/%3E%3Cpath d='M7 8h18v4H11v8h10v-3h-5v-4h9v11H7z' fill='%23e7e7e3'/%3E%3Ccircle cx='24' cy='8' r='3' fill='%23ff3126'/%3E%3C/svg%3E" />
-    <title>Geon Choi — AI Systems Researcher</title>
-    <link rel="stylesheet" href="./style.css" />
-  </head>
-  <body>
-    <div class="boot" aria-hidden="true">
-      <div class="boot__rule"></div>
-      <div class="boot__copy">
-        <span>STRUCTURE</span><span>CONSTRAINT</span><span>SYSTEM</span>
-      </div>
-      <div class="boot__count">000</div>
-    </div>
-
-    <canvas id="field" class="field" aria-hidden="true"></canvas>
-    <div class="grain" aria-hidden="true"></div>
-    <div class="cursor" aria-hidden="true"><span></span></div>
-    <div class="scroll-progress" aria-hidden="true"></div>
-
-    <header class="site-header">
-      <a class="wordmark" href="#top" aria-label="Geon Choi — home">
-        <span>GEON CHOI</span><i></i>
+<html lang="en" data-theme="aero">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Geon Choi — AI Systems Researcher</title>
+  <meta name="description" content="Geon Choi, Ph.D. student at AIDAS Lab, Seoul National University. Research on vector databases, efficient retrieval and embodied AI.">
+  <meta name="theme-color" content="#d7f6ff">
+  <link rel="canonical" href="https://marsman13.github.io/">
+  <script src="app.js"></script>
+  <script defer src="motion.js"></script>
+  <script defer src="optics.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="themes.css">
+</head>
+<body id="top">
+  <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+    <symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 6h2c6 0 9 12 15 12h3m-4-4 4 4-4 4M2 18h2c2 0 4-2 5-4m6-6q2-2 4-2h3m-4-4 4 4-4 4"/></symbol>
+    <symbol id="spark" viewBox="0 0 40 40"><path fill="currentColor" d="M20 0C22 16 24 18 40 20 24 22 22 24 20 40 18 24 16 22 0 20 16 18 18 16 20 0Z"/></symbol>
+  </svg>
+  <a class="skip" href="#research">Skip to research</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <a href="#top" class="brand" aria-label="Geon Choi home">
+        <i aria-hidden="true"></i>Geon Choi
       </a>
-      <div class="header-meta" aria-hidden="true">
-        <span>37.46°N / 126.95°E</span>
-        <span>SEOUL · KST</span>
-      </div>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
-        <span>INDEX</span><b></b>
+      <nav aria-label="Main">
+        <a href="#research">Research</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="picker" type="button" data-picker aria-haspopup="dialog" aria-controls="themes" hidden>
+        <svg class="ic" aria-hidden="true"><use href="#shuffle"/></svg>
+        <span></span>
+        <svg class="ic caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
       </button>
-    </header>
-
-    <nav id="site-menu" class="site-menu" aria-hidden="true">
-      <div class="site-menu__meta">INDEX / 2026</div>
-      <a href="#research"><span>01</span>Research</a>
-      <a href="#about"><span>02</span>Approach</a>
-      <a href="#publications"><span>03</span>Publications</a>
-      <a href="#contact"><span>04</span>Contact</a>
-      <p>AI systems / retrieval / reliability / embodied intelligence</p>
-    </nav>
-
-    <main id="top">
-      <section class="hero hero--identity" aria-labelledby="hero-title">
-        <div class="hero__eyebrow reveal">
-          <span>PERSONAL RESEARCH ARCHIVE / 2026</span>
-          <span>AI SYSTEMS RESEARCHER · SEOUL</span>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="name">
+      <div class="wrap stage">
+        <div class="art" aria-hidden="true">
+          <div class="filebar">desktop.bmp <i>✦</i></div>
+          <div class="artwork"></div>
+          <svg class="flare f1"><use href="#spark"/></svg><svg class="flare f2"><use href="#spark"/></svg>
+          <div class="orbit"></div>
         </div>
-        <h1 id="hero-title" class="hero__title hero__title--identity" aria-label="Geon Choi">
-          <span class="title-line"><span>GEON</span></span>
-          <span class="title-line title-line--name"><span>CHOI.</span></span>
-        </h1>
-        <div class="hero__identity-footer reveal">
-          <div class="hero__thesis">
-            <span>OPERATING QUESTION / 01</span>
-            <p>Intelligence,<br /><em>under constraint.</em></p>
-          </div>
-          <div class="hero__profile">
-            <p class="hero__intro">I’m <strong>Geon Choi</strong>, an AI systems researcher and Ph.D. student at AIDAS Lab, Seoul National University. I study how structure in complex systems can lead to more efficient, adaptive, and reliable intelligence.</p>
-            <dl class="hero__facts">
-              <div><dt>CURRENT</dt><dd>Ph.D. Student · AIDAS Lab · Seoul National University</dd></div>
-              <div><dt>FOCUS</dt><dd>AI Systems · Vector Databases · Embodied AI</dd></div>
-              <div><dt>EDUCATION</dt><dd>B.S. Computer Science &amp; Engineering · Sogang University</dd></div>
-            </dl>
-            <nav class="hero__links" aria-label="Geon Choi profiles">
-              <a href="https://scholar.google.com/citations?user=r9V4MNkAAAAJ" target="_blank" rel="noreferrer">SCHOLAR ↗</a>
-              <a href="https://github.com/MarsMan13" target="_blank" rel="noreferrer">GITHUB ↗</a>
-              <a href="https://orcid.org/0009-0000-3094-3083" target="_blank" rel="noreferrer">ORCID ↗</a>
-              <a href="mailto:cds06126@snu.ac.kr">EMAIL ↗</a>
-            </nav>
+        <div class="identity">
+          <p class="role"><i aria-hidden="true"></i>AI Systems Researcher</p>
+          <h1 id="name"><span>Geon</span> <span>Choi</span></h1>
+        </div>
+        <div class="intro">
+          <p>I’m a Ph.D. student at <strong>AIDAS Lab, Seoul National University.</strong> I study vector search and embodied AI.</p>
+          <div class="actions">
+            <a class="cta" href="#research">View research <svg class="ic" aria-hidden="true"><use href="#down"/></svg></a>
+            <a class="cta secondary" href="https://github.com/MarsMan13">GitHub <svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
         </div>
-        <div class="hero__axis" aria-hidden="true"><span>SCROLL TO DISTURB</span><i></i><b>01</b></div>
-      </section>
-
-      <section id="research" class="research-preview" aria-labelledby="research-heading">
-        <div class="section-kicker reveal"><span>01 / SELECTED RESEARCH</span><span>STRUCTURE → PERFORMANCE</span></div>
-        <div class="research-preview__grid">
-          <h2 id="research-heading" class="reveal">Systems reveal<br /><em>their own shortcuts.</em></h2>
-          <p class="research-intro reveal">Rather than treating systems as black boxes, I look for the constraints, regularities, and asymmetries that reveal a more precise way to design them.</p>
-        </div>
-
-        <div class="project-list">
-          <article class="project-card reveal" data-field="1">
-            <button class="project-card__trigger" type="button" data-open-project="chat" aria-label="Open CHAT project details">
-              <div class="project-card__media">
-                <img src="./assets/chat-concept.png" alt="Abstract silver configuration landscape intersected by a red constraint plane" loading="lazy" />
-                <div class="project-card__media-meta"><span>SEARCH SPACE</span><span>CONSTRAINT</span><span>CONVERGENCE</span></div>
-              </div>
-              <div class="project-card__body">
-                <div class="project-card__index">01 / 02</div>
-                <div class="project-card__copy">
-                  <p class="project-card__type">VECTOR DATABASES · FIRST AUTHOR · SIGMOD 2027</p>
-                  <h3>CHAT</h3>
-                  <p>Constraint-aware HNSW auto-tuning that uses structure in the configuration space to avoid unnecessary evaluation.</p>
-                </div>
-                <div class="project-card__metrics">
-                  <span><strong>UP TO 44×</strong> FASTER CONVERGENCE</span>
-                  <span><strong>UP TO 45%</strong> HIGHER THROUGHPUT</span>
-                  <span><strong>UP TO 11%</strong> HIGHER RECALL</span>
-                </div>
-                <div class="project-card__action"><span>OPEN STUDY</span><i>↗</i></div>
-              </div>
-            </button>
-          </article>
-
-          <article class="project-card project-card--reverse reveal" data-field="2">
-            <button class="project-card__trigger" type="button" data-open-project="dynin" aria-label="Open Dynin-Robotics project details">
-              <div class="project-card__media">
-                <img src="./assets/dynin-concept.png" alt="Abstract silver trajectory ribbon resolving through masked segments" loading="lazy" />
-                <div class="project-card__media-meta"><span>LANGUAGE</span><span>FUTURE</span><span>ACTION</span></div>
-              </div>
-              <div class="project-card__body">
-                <div class="project-card__index">02 / 02</div>
-                <div class="project-card__copy">
-                  <p class="project-card__type">EMBODIED AI · EVALUATION · NEURIPS 2026</p>
-                  <h3>DYNIN—<br />ROBOTICS</h3>
-                  <p>One diffusion trajectory model connecting language, visual observations, future states, goals, and robot actions.</p>
-                </div>
-                <div class="project-card__metrics">
-                  <span><strong>78.4%</strong> AVG. REAL-WORLD SUCCESS</span>
-                  <span><strong>UP TO 29.2×</strong> ACTION-DECODING ACCELERATION</span>
-                </div>
-                <div class="project-card__action"><span>OPEN STUDY</span><i>↗</i></div>
-              </div>
-            </button>
-          </article>
-        </div>
-      </section>
-
-      <section id="about" class="approach" aria-labelledby="approach-heading">
-        <div class="section-kicker reveal"><span>02 / RESEARCH APPROACH</span><span>OBSERVE → MODEL → CONSTRAIN → OPTIMIZE</span></div>
-        <div class="approach__lead">
-          <h2 id="approach-heading" class="reveal">Structure<br /><em>before scale.</em></h2>
-          <p class="approach__statement reveal">More computation is not always the answer. I study how systems behave—where complexity accumulates, which regularities emerge, and how those structures can guide deliberate choices about computation and information.</p>
-        </div>
-        <blockquote class="research-question reveal">
-          <span>THE QUESTION</span>
-          <p>How can a deeper understanding of a system lead to a better way of designing it?</p>
-        </blockquote>
-        <ol class="method-grid reveal">
-          <li><span>01</span><strong>Observe</strong><p>Study concrete system behavior instead of relying on generic assumptions.</p></li>
-          <li><span>02</span><strong>Model</strong><p>Expose the relationships and asymmetries hidden inside the problem.</p></li>
-          <li><span>03</span><strong>Constrain</strong><p>Make performance, resource, and reliability boundaries explicit.</p></li>
-          <li><span>04</span><strong>Optimize</strong><p>Use structure to remove unnecessary search and computation.</p></li>
-        </ol>
-        <div class="about-grid">
-          <p class="about-grid__label reveal">PROFILE / 2026</p>
-          <div class="about-grid__copy reveal">
-            <p>I am a Ph.D. student in AIDAS Lab at Seoul National University. My research focuses on AI systems, with current work in vector databases and approximate nearest-neighbor search.</p>
-            <p>My broader interests include adaptive ML infrastructure, software reliability, information retrieval, and embodied AI. I received a B.S. in Computer Science and Engineering from Sogang University.</p>
-          </div>
-          <div class="interest-cloud reveal" aria-label="Research interests">
-            <span>AI SYSTEMS</span><span>VECTOR DATABASES</span><span>ANN SEARCH</span><span>ML SYSTEMS</span><span>SOFTWARE RELIABILITY</span><span>INFORMATION RETRIEVAL</span><span>EMBODIED AI</span><span>MEMORY SYSTEMS</span>
-          </div>
-        </div>
-      </section>
-
-      <section id="publications" class="publications" aria-labelledby="publications-heading">
-        <div class="section-kicker reveal"><span>03 / SELECTED PUBLICATIONS</span><span>PEER-REVIEWED WORK</span></div>
-        <h2 id="publications-heading" class="reveal">Evidence,<br /><em>not ornament.</em></h2>
-        <div class="publication-list">
-          <article class="publication reveal">
-            <div class="publication__number">001</div>
-            <div class="publication__main">
-              <p class="publication__venue">ACM SIGMOD 2027</p>
-              <h3>Exploiting Structural Properties for Efficient Constraint-Aware HNSW Hyperparameter Tuning</h3>
-              <p><strong>Geon Choi</strong>, Hoeun Lee, Jaeyoung Do</p>
-            </div>
-            <a class="publication__link" href="https://arxiv.org/abs/2607.04630" target="_blank" rel="noreferrer">PAPER <span>↗</span></a>
-          </article>
-          <article class="publication reveal">
-            <div class="publication__number">002</div>
-            <div class="publication__main">
-              <p class="publication__venue">NEURIPS 2026</p>
-              <h3>Dynin-Robotics: Omnimodal Unified Diffusion Vision-Language-Action Model</h3>
-              <p>Hoeun Lee, Jaeik Kim, Jusang Oh, Jinhyeok Kim, <strong>Geon Choi</strong>, Hyeonggeun Kim, Jaeyoung Do</p>
-            </div>
-            <a class="publication__link" href="https://arxiv.org/abs/2609.13053" target="_blank" rel="noreferrer">PAPER <span>↗</span></a>
-          </article>
-        </div>
-        <div class="research-links reveal" aria-label="Research profiles">
-          <a href="https://scholar.google.com/citations?user=r9V4MNkAAAAJ" target="_blank" rel="noreferrer">GOOGLE SCHOLAR ↗</a>
-          <a href="https://orcid.org/0009-0000-3094-3083" target="_blank" rel="noreferrer">ORCID ↗</a>
-          <a href="https://github.com/MarsMan13" target="_blank" rel="noreferrer">GITHUB ↗</a>
-        </div>
-      </section>
-
-      <section id="contact" class="contact" aria-labelledby="contact-heading">
-        <div class="contact__signal" aria-hidden="true"></div>
-        <p class="contact__label reveal">04 / CONTACT · RESEARCH INQUIRIES</p>
-        <h2 id="contact-heading" class="reveal">LET’S TALK<br /><em>SYSTEMS.</em></h2>
-        <div class="contact__footer reveal">
-          <p>For research inquiries and conversations about AI systems, retrieval, or reliable intelligent infrastructure.</p>
-          <a href="mailto:cds06126@snu.ac.kr">CDS06126@SNU.AC.KR <span>↗</span></a>
-        </div>
-      </section>
-
-      <footer class="footer">
-        <span>© 2026 GEON CHOI</span>
-        <button class="easter-egg" type="button" aria-label="Reveal hidden transmission">GC / 26</button>
-        <span>SEOUL · SOUTH KOREA</span>
-      </footer>
-    </main>
-
-    <dialog class="project-dialog" aria-labelledby="dialog-title">
-      <div class="project-dialog__surface">
-        <header class="project-dialog__header">
-          <span class="project-dialog__count">PROJECT / 01</span>
-          <button class="project-dialog__close" type="button" aria-label="Close project details"><span>CLOSE</span><i></i></button>
-        </header>
-        <div class="project-dialog__scroll">
-          <div class="project-dialog__hero">
-            <p class="project-dialog__meta"></p>
-            <h2 id="dialog-title"></h2>
-            <p class="project-dialog__summary"></p>
-          </div>
-          <div class="project-dialog__visual"><img alt="" /></div>
-          <div class="project-dialog__body">
-            <div><span>APPROACH</span><p class="project-dialog__approach"></p></div>
-            <div><span>CONTRIBUTION</span><p class="project-dialog__contribution"></p></div>
-          </div>
-          <div class="project-dialog__metrics"></div>
-          <div class="project-dialog__links"></div>
+        <div class="ornament" aria-hidden="true">
+          <svg class="smile" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="46" stroke="currentColor" stroke-width="5" fill="none"/>
+            <ellipse cx="35" cy="38" rx="5" ry="13" fill="currentColor"/>
+            <ellipse cx="65" cy="38" rx="5" ry="13" fill="currentColor"/>
+            <path d="M19 54q31 51 62 0M15 56l9-5m52 0 9 5" fill="none" stroke="currentColor" stroke-width="5"/>
+          </svg>
+          <i></i><span>Seoul, KR</span><time></time>
         </div>
       </div>
-    </dialog>
-
-    <div class="transmission" role="status" aria-live="polite"><span>お前はもう死んでいる。</span><i>TRANSMISSION / RECEIVED</i></div>
-
-    <noscript>This site requires JavaScript for its interactive visual field. The research content remains available in the page source.</noscript>
-    <script src="./data/content.js"></script>
-    <script src="./app.js"></script>
-  </body>
+    </section>
+    <section class="research wrap" id="research" aria-labelledby="research-title">
+      <div class="section-head">
+        <h2 id="research-title">Selected research</h2>
+        <a class="scholar link" href="https://scholar.google.com/citations?user=r9V4MNkAAAAJ">Google Scholar <svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="papers" id="publications">
+        <article id="hvmap">
+          <div class="paper-heading">
+            <p class="venue">arXiv · 2026</p>
+            <h3>HVMap</h3>
+          </div>
+          <p class="summary">Search across vector databases that use different embedding models without rebuilding their indexes.</p>
+          <div class="links">
+            <a class="link" href="https://arxiv.org/abs/2611.01514v2">Paper <svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="link" href="https://github.com/yoon123seul/HVMap">Code <svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+          <details>
+            <summary>Study details</summary>
+            <div class="study">
+              <h4>Federated Vector Retrieval across Heterogeneous VectorDBs</h4>
+              <p class="authors">Mintaek Lim, Sieun Hyeon, <strong>Geon Choi</strong>, Jaeyoung Do</p>
+              <p>Different embedding models give the same query different coordinates. HVMap learns mappings in both directions between spaces, so it can combine results into one ranked list while each database keeps its own index.</p>
+              <p>HVMap ranked first on both Recall@10 and nDCG@10 in all three cross-domain tests. Separate experiments scaled the system to six databases.</p>
+              <div class="links"><a href="https://arxiv.org/pdf/2611.01514v2">PDF ↗</a><a href="https://huggingface.co/datasets/snu-aidas/HVMap-dataset">Dataset ↗</a></div>
+            </div>
+          </details>
+        </article>
+        <article id="chat">
+          <div class="paper-heading">
+            <p class="venue">ACM SIGMOD 2027</p>
+            <h3>CHAT</h3>
+          </div>
+          <p class="summary">Tune HNSW indexes faster by ruling out configurations that exceed resource or performance limits.</p>
+          <div class="links">
+            <a class="link" href="https://arxiv.org/abs/2607.04630">Paper <svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="link" href="https://github.com/AIDASLab/CHAT">Code <svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+          <details>
+            <summary>Study details</summary>
+            <div class="study">
+              <h4>Exploiting Structural Properties for Efficient Constraint-Aware HNSW Hyperparameter Tuning</h4>
+              <p class="authors"><strong>Geon Choi</strong>, Hoeun Lee, Jaeyoung Do</p>
+              <p>CHAT uses predictable relationships between index settings, resource use and search quality to narrow the tuning space. Across five datasets, we measured up to 44× faster convergence, up to 45% higher throughput and up to 11% higher recall.</p>
+              <p>As first author, I formulated the problem, analyzed the configuration space, designed the algorithms and system, ran experiments and wrote the paper.</p>
+              <div class="links"><a href="https://aidaslab.github.io/CHAT/">Project ↗</a><a href="https://2027.sigmodconf.hosting.acm.org/sigmod_papers.shtml">Conference ↗</a></div>
+            </div>
+          </details>
+        </article>
+        <article id="dynin">
+          <div class="paper-heading">
+            <p class="venue">NeurIPS 2026</p>
+            <h3>Dynin-Robotics</h3>
+          </div>
+          <p class="summary">Use one diffusion model to connect language, visual observations, future states and robot actions.</p>
+          <div class="links">
+            <a class="link" href="https://arxiv.org/abs/2609.13053">Paper <svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="link" href="https://github.com/AIDASLab/Dynin-Robotics">Code <svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+          <details>
+            <summary>Study details</summary>
+            <div class="study">
+              <h4>Dynin-Robotics: Omnimodal Unified Diffusion Vision-Language-Action Model</h4>
+              <p class="authors">Hoeun Lee, Jaeik Kim, Jusang Oh, Jinhyeok Kim, <strong>Geon Choi</strong>, Hyeonggeun Kim, Jaeyoung Do</p>
+              <p>By changing which parts of a trajectory it observes, the model can predict actions, goals or future states. It averaged 78.4% success across four real-world manipulation conditions and accelerated action decoding by up to 29.2×.</p>
+              <p>I evaluated robot policies, ran benchmarks and analyzed the experimental results.</p>
+              <div class="links"><a href="https://dynin.ai/robotics/">Project ↗</a></div>
+            </div>
+          </details>
+        </article>
+      </div>
+    </section>
+    <div class="end wrap">
+      <section id="about" aria-labelledby="about-title">
+        <h2 id="about-title">About me</h2>
+        <p>I look for patterns in how AI systems use time, memory and data. My current work focuses on vector databases and approximate nearest-neighbor search. I’m also interested in software reliability and adaptive ML infrastructure.</p>
+        <p>Before joining Seoul National University, I earned a B.S. in Computer Science and Engineering from Sogang University.</p>
+      </section>
+      <section id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Contact</h2>
+        <a class="link mail" href="mailto:cds06126@snu.ac.kr">cds06126@snu.ac.kr <svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <div class="links">
+          <a href="https://orcid.org/0009-0000-3094-3083">ORCID ↗</a>
+          <button type="button" class="copy" hidden>Copy email</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap">
+    <span>© 2026 Geon Choi</span>
+    <a href="#top" class="link">Back to top <svg class="ic" aria-hidden="true"><use href="#down"/></svg></a>
+  </footer>
+  <dialog id="themes" aria-labelledby="themes-title">
+    <div class="theme-panel">
+      <div class="section-head">
+        <h2 id="themes-title">Choose a style</h2>
+        <form method="dialog"><button class="close" aria-label="Close style menu">×</button></form>
+      </div>
+      <p>Refresh for a random style, or pick one here.</p>
+      <div class="options"></div>
+    </div>
+  </dialog>
+  <span class="sr" role="status"></span>
+</body>
 </html>

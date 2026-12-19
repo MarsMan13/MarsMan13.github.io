@@ -1,14 +1,61 @@
-# Generated visual assets
+# Portfolio artwork
+
+The six hero illustrations were created with OpenAI’s built-in image generation tool and encoded as WebP for the web. Smaller derivatives in `assets/previews/` load when the style picker opens. All artwork is decorative. The research text and links live in the HTML.
+
+The visual brief drew on the [Pinterest style collection](https://pin.it/DZimvvKV6) and the additional references linked below. The reference images are not embedded in the site.
+
+Each WOFF2 in `assets/fonts/` is a Latin subset from [Fontsource](https://fontsource.org/) with its accompanying SIL Open Font License.
+
+## Hero prompts
+
+### Frutiger Aero
+
+[WebP](assets/aero.webp) · [Design reference](https://wall.alphacoders.com/big.php?i=1349543)
+
+> Use case: stylized-concept. A 16:9 wide landscape panoramic desktop wallpaper in lush authentic mid-2000s Frutiger Aero style. One continuous hyperreal CG photo composite, pristinely luminous, fresh and optimistic. The main focal point is a single extremely glossy crystal-clear glass sphere hanging in the air at the center of the RIGHT half (75% across and 44% down). It is a beautiful globe of Earth, showing Asia, with distinct accurately shaped raised continents of vibrant grass green and translucent sapphire-to-turquoise blue oceans. Sunlight casts bright white gleams and caustics through the polished rounded glass. Make the globe large, its diameter about 55 percent of the image HEIGHT. A dynamic swoop of transparent splashing water rolls over and cradles it from below, with sparkling droplets suspended in midair and round glossy soap bubbles of varying sizes drifting up with subtle prismatic rainbow glints. Distant skyline of graceful curved glass spires and white eco-futurist towers BEHIND the globe on the right, a sunlit turquoise bay and bright puffy white clouds low over the saturated blue horizon on the right. Wave of vivid green dewy meadow studded with tiny detailed white daisies curving up at bottom RIGHT, thinning to a very slender green edge along bottom left. A perfectly idyllic scene with convincing 2000s stock photography texture and clear glass reflections.
+> IMPORTANT composition: keep the full left 46 percent of the image COMPLETELY empty with a pale cyan sky smoothly blending into a luminous pale cyan haze. The left side will be used for dark text overlay later. All spheres, all skyscrapers, droplets, splashes, clouds and details stay on the RIGHT half. One uninterrupted image, edge to edge. No letters, no textual labels, no lines on the globe, no symbols, no icons, no borders, no UI, no logos, no watermark, no people, no creatures, no animals, no butterflies, no insects.
+
+### Retro Webcore
+
+[WebP](assets/retro.webp) · [Design reference](https://lospec.com/gallery/qqruzkin/moonlight)
+
+> Use case: illustration-story. Retro Webcore full-bleed 4:3 landscape illustration with no borders. A beautifully hand-dithered detailed 16-bit pixel art still of a dreamy late 1990s computer desk at night, like the best nostalgic Japanese pixel art. A single BIG iconic chunky 1990s desktop CRT computer tilted slightly, three-quarter view showing the front and the vented side. Chunky warm light lavender and beige boxy casing with stepped bevels, shadowed air vents, small buttons, power light and thick rounded dark teal screen displaying ONLY a friendly simple luminous mint cyan pixel smiley made of two square dot eyes and a curved smile. Big matching lavender mechanical keyboard with individually shaded keys connected in front, candy pink wired mouse to the right, visibly looping cord. Posed in the center as a heroic still life on a purple grid patterned desk. The computer fills most of the frame with clear silhouette and the entire keyboard visible. Behind it, a midnight indigo starry window with a very visible small ringed lavender planet in one corner, a few tiny twinkling white four-point stars, lavender clouds and pink neon glow. A few nostalgic 90s knickknacks such as a pink floppy disk and a shiny CD catch the light at the edge of the desk. Sweet, dreamy, deep saturated indigo blues, violet, pale lavender, candy pink and cyan. Blue rim lighting, warm pink light, dark purple shadows and chunky visible black outlines. Strong composition with an immediately readable subject. Authentic crisp 16-bit pixel artwork as if drawn on a 256 by 192 pixel grid and scaled up with nearest neighbor, visible chunky square pixel clusters, stepped edges, disciplined limited palette and carefully placed pixel dithering. No blur or smooth vector edges. No text or lettering anywhere, no branding, no logos, no labels, no writing on keycaps, no watermarks, no people, no animals, no butterflies, no insects.
+
+### Glitch Art
+
+[WebP](assets/glitch.webp) · [Design reference](https://designcollector.net/likes/glitchy-type-posters-by-ruben-montero)
+
+> Art directed experimental graphic design, GLITCH ART. Square canvas. One large classical white marble bust of a greek man with wavy hair and blank stone white eyes, projecting quiet intelligence, looking to the right with a slight upward tilt, strong 3/4 profile. Top of hair to base of neck. Lit with dramatic studio light. Against deep pure black. The left side of his FACE and head is DECISIVELY BREAKING UP into swarming white pixels, fine interlaced scan lines and asymmetric digital slicing. Very vivid electric cyan and saturated signal RED horizontal pixel slices tear through the eyes, a few wide horizontal areas of the face distorted and displaced like a broken CRT television or a severely misregistered xerox print. Sweeping lines of scattered chromatic pixel sorting recede to the left. High detail coarse xerographic noise, a black and white, red and cyan, very high contrast work of high end glitch art. Face needs to be large, compelling, clearly recognizable, and distortion VERY visible. Pure black background, fade all the way to pure deep black at edges for integration into black webpage. Top of subject near top of image, dissolve neck into glitch artifacts. No type or text, letters, no glasses, no logos, no borders, no frames, no other subjects.
+
+### Acid Graphics
+
+[WebP](assets/acid.webp) · [Design reference](https://eyeondesign.aiga.org/acid-graphics-are-the-new-psychedelia-with-a-heady-dose-of-cynicism/)
+
+> Bold 90s acid graphics op art club flyer illustration on clean pure white. A single massive trippy impossible knotted torus like a twisted inflated trefoil rendered in extremely high contrast graphic black and white checkerboard psychedelic print, in dynamic oblique perspective so the checkerboard squares warp dramatically with the curves as though vacuum packed. Some shiny mirror-like liquid chrome silver molten spikes piercing through the donut loops, silver blobs and a few bold 4-point jet black retro twinkles orbit around it. Distorted speed orbit ellipses, meandering rippling checkers, dotted rough high contrast photocopy halftone shadows and metal reflections. Iconic underground rave screenprinted tee art, edgy and cheeky, 2D monochrome vector meets brutalist 3D chrome. Strictly black and white only. Square image. Entire isolated form fully visible, fills 92% of width, thin white margin on edges, white background to blend onto solid color via multiply mode. Absolutely NO TEXT NO lettering NO borders, no watermarks, no people, no living things, no UI, no logos, no gradients in background, no shadows behind subject, no extra objects or symbols.
+
+### Holographic Graphics
+
+[WebP](assets/holo.webp) · [Design reference](https://www.behance.net/blog/holographic-design-projects)
+
+> Square 1:1 image. Original experimental Holographic Graphics sculpture, editorial 3D high-art photography. A single flowing wide iridescent ribbon made of thin flexible dichroic holographic foil with an almost liquid glass surface. It curls, twists and folds into an effortlessly graceful and dramatically asymmetrical abstract sculptural knot. One continuous ribbon, swooping and rising in a complex but legible rhythm, alternately showing brilliant broad surfaces and twisting into exquisitely thin edges, striking three-dimensional negative spaces between curves, no axes of symmetry. Spectacular saturated jewel-tone iridescence with shimmering hot pink, blue, peach, turquoise, violet and warm tangerine highlights across its undulating glossy surface, fine diffractive streaks like a compact disc, microscopic brushed opaline foil texture and stunning rippling rainbow light. High-key contemporary designer studio light with crisp reflections and luminous caustics dancing gently on a pale pearl white seamless background with a faint lavender tint. Subtle diffuse shadow and prism light directly beneath as if gently hovering. Near-white, clean and even at all four outer edges, no horizon line. Centered, filling 88 percent of the frame, fully visible inside generous clean margins, nothing clipped. One singular sculptural object only. No animals, no insects, no living creatures, no figurative forms, no icons, symbols, branding, logos, letters, typography, watermarks, no other objects or effects.
+
+### Y2K Futurism
+
+[WebP](assets/y2k.webp) · [Design reference](https://www.behance.net/gallery/197468073/Chrome-Liquid-Shapes-Y2K-Collection)
+
+> Square 1:1 image. An iconic and extremely desirable pair of Y2K Futurism over-ear stereo headphones circa 2001, photographed floating at a jaunty tilted three-quarter angle in a premium white studio. Chunky and sleek aerodynamic designer object, sculpted mirror chrome with bold CObALT electric blue translucent gel accents. Wide polished arched padded silver headband, silver metallic soft pillow-like circumaural cushions with precise natural seams, rounded articulated precision-machined yokes, oversized earcups with a brilliant transparent deep cobalt blue domed outer casing with subtle internal concentric details and silver chrome elliptical trims like a retro-futuristic portable CD player, tiny air intake slots and bold flowing curves. Highly tactile material contrast, amazing metallic reflections with clean black-and-white studio strip highlights, luminous jewel-blue transparent edges. Fresh dynamic perspective, see one shiny outer cup and the soft interior cushion of the other. Art directed, vivid high-end archival Japanese consumer electronics ad product photography with unmistakable millennium personality, pristine and deeply detailed, optical sharpness, vibrant cobalt and silver only. One large centered object, 87% of the frame, entire headband and both earcups in frame, comfortable white margins. Pure flat white seamless background at all edges, no horizon, no gradient, no floor, no stage, no shadows extending to edges. Unbranded. No text, numbers, logos, UI, watermark, borders, packaging, cable, wires, human, face, person, animals, insects, or additional objects of any kind.
+
+## Earlier project artwork
 
 Both project visuals were generated with the built-in OpenAI image-generation tool on 2026-09-27. They are original abstract interpretations, not reproductions of paper figures or experimental results.
 
-## `assets/chat-concept.png`
+### `assets/chat-concept.png`
 
 Final prompt:
 
 > Wide 3:2 editorial website visual for CHAT. Materialize a topographic HNSW configuration landscape as one intricate terrain of reflective warm-silver membrane and folded metallic ridges, punctuated by sparse precise nodes and restrained connecting edges. One rigid vermilion constraint plane cleanly intersects the landscape. The topology visibly converges toward one exact, sharply resolved optimum. Deep near-black void, premium experimental computational photography blended with immaculate high-end 3D rendering, sculptural and rigorous, cinematic high contrast, subtle monochrome grain. Palette limited to near-black, warm reflective silver, and vermilion #F23822. No text, logos, watermark, people, robots, brains, orbs, HUD graphics, grids, purple/cyan neon, or generic sci-fi decoration.
 
-## `assets/dynin-concept.png`
+### `assets/dynin-concept.png`
 
 Final prompt:
 
