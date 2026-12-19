@@ -16,6 +16,7 @@
   function sync() {
     const current = root.dataset.theme;
     const label = themes[current][0];
+    picker.dataset.number = '0' + (Object.keys(themes).indexOf(current)+1);
     picker.querySelector("span").textContent = label;
     picker.setAttribute("aria-label", "Change style, currently " + label);
     for (const option of options.children) {
@@ -23,8 +24,7 @@
     }
   }
 
-  function choose(id, option) {
-    const box = option.getBoundingClientRect();
+  function choose(id) {
     dialog.close();
     if (id === root.dataset.theme) return;
     function change() {
@@ -38,8 +38,6 @@
       }
     }
     if (reduce.matches || root.hasAttribute("data-paused") || !document.startViewTransition) return change();
-    root.style.setProperty("--origin-x", box.left + box.width / 2 + "px");
-    root.style.setProperty("--origin-y", box.top + box.height / 2 + "px");
     const image = new Image();
     image.src = "assets/" + id + ".webp?v=visions1";
     document.startViewTransition(async () => {
@@ -58,9 +56,11 @@
       option.dataset.theme = id;
       const preview = new Image();
       preview.alt = "";
-      preview.src = "assets/previews/" + id + ".webp?v=visions1";
-      option.append(preview, label);
-      option.addEventListener("click", () => choose(id, option));
+      preview.src = "assets/previews/" + id + ".webp?v=dive";
+      const name = document.createElement("span");
+      name.textContent = label;
+      option.append(preview,name);
+      option.addEventListener("click", () => choose(id));
       options.append(option);
     }
     sync();

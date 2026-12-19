@@ -8,6 +8,7 @@
   <meta name="theme-color" content="#d7f6ff">
   <link rel="canonical" href="https://marsman13.github.io/">
   <script>
+    window.afterimage = {};
     // Select and preload only one panorama before CSS. The page never waits on a script request.
     (() => {
       const themes = window.stylesById = {
@@ -40,13 +41,16 @@
       document.head.append(preload);
     })();
   </script>
-  <noscript><style>*,*::before,*::after { animation:none!important }</style></noscript>
-  <script defer src="app.js?v=visions1"></script>
-  <script defer src="motion.js?v=visions1"></script>
-  <script defer src="optics.js?v=visions1"></script>
-  <script defer src="figures.js?v=visions1"></script>
-  <link rel="stylesheet" href="style.css?v=visions1">
-  <link rel="stylesheet" href="themes.css?v=visions1">
+  <noscript><style>*,*::before,*::after { animation:none!important } .ink { opacity:.4!important }</style></noscript>
+  <script defer src="app.js?v=dive"></script>
+  <script defer src="motion.js?v=dive"></script>
+  <script defer src="distort.js?v=dive"></script>
+  <script defer src="refraction.js?v=dive"></script>
+  <script defer src="velocity.js?v=dive"></script>
+  <script defer src="optics.js?v=dive"></script>
+  <script defer src="figures.js?v=dive"></script>
+  <link rel="stylesheet" href="style.css?v=dive">
+  <link rel="stylesheet" href="themes.css?v=dive">
 </head>
 <body id="top">
   <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -55,46 +59,37 @@
     <symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 6h2c6 0 9 12 15 12h3m-4-4 4 4-4 4M2 18h2c2 0 4-2 5-4m6-6q2-2 4-2h3m-4-4 4 4-4 4"/></symbol>
   </svg>
   <a class="skip" href="#research">Skip to research</a>
+  <div class="art" aria-hidden="true">
+    <div class="artwork"></div>
+    <div class="ink"></div>
+  </div>
   <header class="mast">
-    <div class="wrap bar">
-      <nav aria-label="Main">
-        <a href="#research">Research</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <button class="picker" type="button" data-picker aria-haspopup="dialog" aria-controls="themes" hidden>
-        <svg class="ic" aria-hidden="true"><use href="#shuffle"/></svg>
-        <span></span><b>Styles</b>
-        <svg class="ic caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
-      </button>
-    </div>
+    <button class="picker" type="button" data-picker aria-haspopup="dialog" aria-controls="themes" hidden>
+      <svg class="ic" aria-hidden="true"><use href="#shuffle"/></svg>
+      <span></span>
+    </button>
+    <nav aria-label="Main">
+      <a href="#research">Research</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button type="button" class="pause" aria-label="Pause motion" title="Pause motion" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M5 4h5v16H5zm9 0h5v16h-5z"/><path class="play" d="M6 3v18l15-9z"/></svg>
+    </button>
   </header>
   <main>
     <section class="hero" aria-labelledby="name">
-      <div class="art" aria-hidden="true">
-        <div class="artwork"></div>
-        <div class="orbit"><i></i><i></i><i></i></div>
-        <div class="scan"></div>
-      </div>
       <div class="identity">
-        <div class="filebar" aria-hidden="true">MarsMan13.exe <i></i></div>
-        <h1 id="name" aria-label="Geon Choi"><span data-word="Geon">Geon</span> <span data-word="Choi">Choi</span></h1>
+        <h1 id="name" aria-label="Geon Choi"><span>Geon</span> <span>Choi</span></h1>
         <p class="role">AI Systems Researcher</p>
-        <div class="specimen" aria-hidden="true"></div>
       </div>
-      <div class="dock">
-        <a class="descend" href="#research" aria-label="Scroll to research">
-          <svg class="ic" aria-hidden="true"><use href="#down"/></svg>
-          <span>AIDAS Lab <i></i> SNU</span>
-        </a>
-        <div class="ornament"><span>Seoul, KR</span><time></time></div>
-        <button type="button" class="pause" aria-label="Pause motion" title="Pause motion" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M5 4h5v16H5zm9 0h5v16h-5z"/><path class="play" d="M6 3v18l15-9z"/></svg>
-        </button>
-      </div>
+      <div class="ornament" aria-hidden="true">Seoul <time></time> <span>×</span> AIDAS Lab</div>
+      <div class="pressure" aria-hidden="true">Hold to distort</div>
+      <a class="descend" href="#research">Scroll to disturb <svg class="ic" aria-hidden="true"><use href="#down"/></svg></a>
     </section>
-    <section class="research wrap" id="research" aria-labelledby="research-title">
-      <div class="section-head">
+    <section class="research" id="research" aria-labelledby="research-title">
+      <div class="frontispiece">
+        <p>Intelligence, <em>under constraint.</em></p>
         <h2 id="research-title">Research</h2>
         <a class="scholar link" href="https://scholar.google.com/citations?user=r9V4MNkAAAAJ">Google Scholar <svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
@@ -105,21 +100,23 @@
             <p class="venue">VLDB 2027</p>
             <h3>HVMap</h3>
           </div>
-          <p class="summary">Search across vector databases that use different embedding models without rebuilding their indexes.</p>
-          <div class="links">
-            <a class="link" href="https://arxiv.org/abs/2611.01514v2">Paper <svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></a>
-            <a class="link" href="https://github.com/yoon123seul/HVMap">Code <svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></a>
-          </div>
-          <details>
-            <summary>Study details</summary>
-            <div class="study">
-              <h4>Federated Vector Retrieval across Heterogeneous VectorDBs</h4>
-              <p class="authors">Mintaek Lim, Sieun Hyeon, <strong>Geon Choi</strong>, Jaeyoung Do</p>
-              <p>Different embedding models give the same query different coordinates. HVMap learns mappings in both directions between spaces, so it can combine results into one ranked list while each database keeps its own index.</p>
-              <p>HVMap ranked first on both Recall@10 and nDCG@10 in all three cross-domain tests. Separate experiments scaled the system to six databases.</p>
-              <div class="links"><a href="https://arxiv.org/pdf/2611.01514v2">PDF ↗</a><a href="https://huggingface.co/datasets/snu-aidas/HVMap-dataset">Dataset ↗</a></div>
+          <div class="record">
+            <p class="summary"><span>Search across vector databases that use different embedding models without rebuilding their indexes.</span></p>
+            <div class="links">
+              <a class="link" href="https://arxiv.org/abs/2611.01514v2">Paper <svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></a>
+              <a class="link" href="https://github.com/yoon123seul/HVMap">Code <svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></a>
             </div>
-          </details>
+            <details>
+              <summary>Study details</summary>
+              <div class="study">
+                <h4>Federated Vector Retrieval across Heterogeneous VectorDBs</h4>
+                <p class="authors">Mintaek Lim, Sieun Hyeon, <strong>Geon Choi</strong>, Jaeyoung Do</p>
+                <p>Different embedding models give the same query different coordinates. HVMap learns mappings in both directions between spaces, so it can combine results into one ranked list while each database keeps its own index.</p>
+                <p>HVMap ranked first on both Recall@10 and nDCG@10 in all three cross-domain tests. Separate experiments scaled the system to six databases.</p>
+                <div class="links"><a href="https://arxiv.org/pdf/2611.01514v2">PDF ↗</a><a href="https://huggingface.co/datasets/snu-aidas/HVMap-dataset">Dataset ↗</a></div>
+              </div>
+            </details>
+          </div>
         </article>
         <article id="chat">
           <div class="figure" aria-hidden="true"></div>
@@ -127,21 +124,23 @@
             <p class="venue">ACM SIGMOD 2027</p>
             <h3>CHAT</h3>
           </div>
-          <p class="summary">Tune HNSW indexes faster by ruling out configurations that exceed resource or performance limits.</p>
-          <div class="links">
-            <a class="link" href="https://arxiv.org/abs/2607.04630">Paper <svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></a>
-            <a class="link" href="https://github.com/AIDASLab/CHAT">Code <svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></a>
-          </div>
-          <details>
-            <summary>Study details</summary>
-            <div class="study">
-              <h4>Exploiting Structural Properties for Efficient Constraint-Aware HNSW Hyperparameter Tuning</h4>
-              <p class="authors"><strong>Geon Choi</strong>, Hoeun Lee, Jaeyoung Do</p>
-              <p>CHAT uses predictable relationships between index settings, resource use and search quality to narrow the tuning space. Across five datasets, we measured up to 44× faster convergence, up to 45% higher throughput and up to 11% higher recall.</p>
-              <p>As first author, I formulated the problem, analyzed the configuration space, designed the algorithms and system, ran experiments and wrote the paper.</p>
-              <div class="links"><a href="https://aidaslab.github.io/CHAT/">Project ↗</a><a href="https://2027.sigmodconf.hosting.acm.org/sigmod_papers.shtml">Conference ↗</a></div>
+          <div class="record">
+            <p class="summary"><span>Tune HNSW indexes faster by ruling out configurations that exceed resource or performance limits.</span></p>
+            <div class="links">
+              <a class="link" href="https://arxiv.org/abs/2607.04630">Paper <svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></a>
+              <a class="link" href="https://github.com/AIDASLab/CHAT">Code <svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></a>
             </div>
-          </details>
+            <details>
+              <summary>Study details</summary>
+              <div class="study">
+                <h4>Exploiting Structural Properties for Efficient Constraint-Aware HNSW Hyperparameter Tuning</h4>
+                <p class="authors"><strong>Geon Choi</strong>, Hoeun Lee, Jaeyoung Do</p>
+                <p>CHAT uses predictable relationships between index settings, resource use and search quality to narrow the tuning space. Across five datasets, we measured up to 44× faster convergence, up to 45% higher throughput and up to 11% higher recall.</p>
+                <p>As first author, I formulated the problem, analyzed the configuration space, designed the algorithms and system, ran experiments and wrote the paper.</p>
+                <div class="links"><a href="https://aidaslab.github.io/CHAT/">Project ↗</a><a href="https://2027.sigmodconf.hosting.acm.org/sigmod_papers.shtml">Conference ↗</a></div>
+              </div>
+            </details>
+          </div>
         </article>
         <article id="dynin">
           <div class="figure" aria-hidden="true"></div>
@@ -149,31 +148,34 @@
             <p class="venue">NeurIPS 2026</p>
             <h3>Dynin-Robotics</h3>
           </div>
-          <p class="summary">Use one diffusion model to connect language, visual observations, future states and robot actions.</p>
-          <div class="links">
-            <a class="link" href="https://arxiv.org/abs/2609.13053">Paper <svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></a>
-            <a class="link" href="https://github.com/AIDASLab/Dynin-Robotics">Code <svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></a>
-          </div>
-          <details>
-            <summary>Study details</summary>
-            <div class="study">
-              <h4>Dynin-Robotics: Omnimodal Unified Diffusion Vision-Language-Action Model</h4>
-              <p class="authors">Hoeun Lee, Jaeik Kim, Jusang Oh, Jinhyeok Kim, <strong>Geon Choi</strong>, Hyeonggeun Kim, Jaeyoung Do</p>
-              <p>By changing which parts of a trajectory it observes, the model can predict actions, goals or future states. It averaged 78.4% success across four real-world manipulation conditions and accelerated action decoding by up to 29.2×.</p>
-              <p>I evaluated robot policies, ran benchmarks and analyzed the experimental results.</p>
-              <div class="links"><a href="https://dynin.ai/robotics/">Project ↗</a></div>
+          <div class="record">
+            <p class="summary"><span>Use one diffusion model to connect language, visual observations, future states and robot actions.</span></p>
+            <div class="links">
+              <a class="link" href="https://arxiv.org/abs/2609.13053">Paper <svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></a>
+              <a class="link" href="https://github.com/AIDASLab/Dynin-Robotics">Code <svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></a>
             </div>
-          </details>
+            <details>
+              <summary>Study details</summary>
+              <div class="study">
+                <h4>Dynin-Robotics: Omnimodal Unified Diffusion Vision-Language-Action Model</h4>
+                <p class="authors">Hoeun Lee, Jaeik Kim, Jusang Oh, Jinhyeok Kim, <strong>Geon Choi</strong>, Hyeonggeun Kim, Jaeyoung Do</p>
+                <p>By changing which parts of a trajectory it observes, the model can predict actions, goals or future states. It averaged 78.4% success across four real-world manipulation conditions and accelerated action decoding by up to 29.2×.</p>
+                <p>I evaluated robot policies, ran benchmarks and analyzed the experimental results.</p>
+                <div class="links"><a href="https://dynin.ai/robotics/">Project ↗</a></div>
+              </div>
+            </details>
+          </div>
         </article>
       </div>
     </section>
-    <div class="horizon" aria-hidden="true"></div>
-    <div class="end wrap">
+    <div class="end">
       <section id="about" aria-labelledby="about-title">
-        <h2 id="about-title">About me</h2>
-        <p>I’m a Ph.D. student at <strong>AIDAS Lab, Seoul National University.</strong> I study vector search and embodied AI.</p>
-        <p>I look for patterns in how AI systems use time, memory and data. My current work focuses on vector databases and approximate nearest-neighbor search. I’m also interested in software reliability and adaptive ML infrastructure.</p>
-        <p>Before joining Seoul National University, I earned a B.S. in Computer Science and Engineering from Sogang University.</p>
+        <h2 id="about-title">About</h2>
+        <div class="bio">
+          <p><span>I’m a Ph.D. student at <strong>AIDAS Lab, Seoul National University.</strong> I study vector search and embodied AI.</span></p>
+          <p><span>I look for patterns in how AI systems use time, memory and data. My current work focuses on vector databases and approximate nearest-neighbor search. I’m also interested in software reliability and adaptive ML infrastructure.</span></p>
+          <p><span>Before joining Seoul National University, I earned a B.S. in Computer Science and Engineering from Sogang University.</span></p>
+        </div>
       </section>
       <section id="contact" aria-labelledby="contact-title">
         <h2 id="contact-title">Contact</h2>
@@ -186,17 +188,17 @@
       </section>
     </div>
   </main>
-  <footer class="wrap">
+  <footer>
     <span>© 2026 Geon Choi</span>
     <a href="#top" class="link">Back to top <svg class="ic" aria-hidden="true"><use href="#down"/></svg></a>
   </footer>
   <dialog id="themes" aria-labelledby="themes-title">
     <div class="theme-panel">
       <div class="section-head">
-        <h2 id="themes-title">Choose a style</h2>
+        <h2 id="themes-title">Change state</h2>
         <form method="dialog"><button class="close" aria-label="Close style menu">×</button></form>
       </div>
-      <p>Refresh for a random style, or pick one here.</p>
+      <p>Each reload opens another world.</p>
       <div class="options"></div>
     </div>
   </dialog>

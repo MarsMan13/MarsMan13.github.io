@@ -1,6 +1,6 @@
 # Portfolio artwork
 
-The six full-bleed panoramas were created with OpenAI’s built-in image generation tool and encoded as WebP for the web. Smaller derivatives in `assets/previews/` load when the style picker opens. All artwork is decorative. The publication sketches in `figures.js` illustrate the concepts and do not plot experimental data. The research text and links live in the HTML.
+The six full-bleed panoramas were created with OpenAI’s built-in image generation tool and encoded as WebP for the web. Each panorama serves as a shader texture. The desktop and portrait stills in `assets/previews/` are renders of the six live type compositions. They appear while the selected shader loads, in the style picker and in browsers without WebGL. All artwork is decorative. The publication sketches in `figures.js` illustrate the concepts and do not plot experimental data. The research text and links live in the HTML.
 
 The visual brief drew on the [Pinterest style collection](https://pin.it/DZimvvKV6) and the additional references linked below. The reference images are not embedded in the site.
 
