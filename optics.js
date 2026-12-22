@@ -64,7 +64,8 @@
         c = mix(c,inv,reveal*(names+.85*cuts+.7*seam)*smoothstep(.04,.17,length(d)));
       }
       c += .023 * (hash(gl_FragCoord.xy)-.5);
-      pixel = vec4(c,1.);
+      // Invalid fragments must not hide the artwork underneath.
+      pixel = any(isnan(c)) || any(isinf(c)) ? vec4(0.) : vec4(c,1.);
     }`;
 
   // Text comes from the same HTML as the non-GL fallback. Normalize by glyph ink bounds
@@ -101,7 +102,7 @@
     const { signal } = controller;
     const canvas = document.createElement("canvas");
     canvas.setAttribute("aria-hidden", "true");
-    const gl = canvas.getContext("webgl2", { alpha: false, antialias: false, depth: false });
+    const gl = canvas.getContext("webgl2", { alpha: true, antialias: false, depth: false });
     if (!gl) return;
     const program = gl.createProgram();
     const textures = [gl.createTexture(), gl.createTexture()];
@@ -160,7 +161,8 @@
     function animate() {
       const uniform = name => gl.getUniformLocation(program, name);
       const uniforms = Object.fromEntries(["mouse","t","travel","energy","pressure","aspect"].map(n=>[n,uniform(n)]));
-      let width, height, mobile, dirty = true, last = 0, time = 0;
+      let width, height, mobile, dirty = true, verify = true, last = 0, time = 0;
+      let pointer = null;
       let x=.5, y=.5, tx=.5, ty=.5, until=0, strength=0, press=0, down=false;
       function resize() {
         width = artwork.clientWidth;
@@ -169,11 +171,31 @@
         mobile = width <= 800 || matchMedia("(pointer: coarse)").matches;
         const limit = mobile ? 730000 : 1600000;
         const scale = Math.min(devicePixelRatio, Math.sqrt(limit/(width*height)), 2560/Math.max(width,height));
-        canvas.width = Math.max(1, Math.round(width*scale));
-        canvas.height = Math.max(1, Math.round(height*scale));
-        gl.viewport(0,0,canvas.width,canvas.height);
+        const w = Math.max(1, Math.round(width*scale));
+        const h = Math.max(1, Math.round(height*scale));
+        if (canvas.width !== w) canvas.width = w;
+        if (canvas.height !== h) canvas.height = h;
+        gl.viewport(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight);
         gl.uniform1f(uniforms.aspect,width/height);
         dirty = false;
+      }
+
+      // A successful GL call can still produce an empty picture. Check one row
+      // before covering the still, and on page return, never in the steady loop.
+      function hasPicture() {
+        const w = gl.drawingBufferWidth, h = gl.drawingBufferHeight;
+        if (!w || !h || gl.isContextLost()) return false;
+        const row = new Uint8Array(w * 4);
+        try {
+          gl.readPixels(0, Math.floor(h/2), w, 1, gl.RGBA, gl.UNSIGNED_BYTE, row);
+        } catch {
+          return false;
+        }
+        if (gl.getError() !== gl.NO_ERROR) return false;
+        for (let i=0; i<row.length; i+=4) {
+          if (row[i+3] && (row[i] > 8 || row[i+1] > 8 || row[i+2] > 8)) return true;
+        }
+        return false;
       }
 
       function schedule() {
@@ -184,8 +206,10 @@
       observer.observe(artwork);
       signal.addEventListener("abort", () => observer.disconnect(), {once:true});
       function move(e) {
-        tx = e.clientX / width;
-        ty = e.clientY / height;
+        // Events can arrive before the first ResizeObserver callback or frame.
+        // Keep client pixels until the drawing surface has a positive size.
+        if (!Number.isFinite(e.clientX) || !Number.isFinite(e.clientY)) return;
+        pointer = {x:e.clientX, y:e.clientY};
         until = performance.now() + 1150;
       }
       function release() { down=false; }
@@ -198,7 +222,14 @@
       }, passive);
       for (const name of ["pointerup","pointercancel","pointerleave"]) document.addEventListener(name,release,passive);
       window.addEventListener("blur",release,passive);
-      document.addEventListener("visibilitychange",schedule,passive);
+      function resume() {
+        release();
+        if (document.hidden) return;
+        verify = true;
+        invalidate();
+      }
+      document.addEventListener("visibilitychange",resume,passive);
+      window.addEventListener("pageshow",resume,passive);
       reduced.addEventListener("change",schedule,passive);
       const paused = new MutationObserver(schedule);
       paused.observe(root,{attributeFilter:["data-paused"]});
@@ -209,10 +240,15 @@
         const still = reduced.matches || root.hasAttribute("data-paused");
         const active = down || now < until;
         const fps = mobile ? (active ? 30 : 24) : (active ? 60 : 32);
-        if (!still) schedule();
-        if (!dirty && (still || now-last < 1000/fps-1)) return;
+        if (!dirty && still) return;
+        if (!dirty && now-last < 1000/fps-1) return schedule();
         if (dirty) resize();
         if (dirty) return;
+        if (pointer) {
+          tx = Math.max(0,Math.min(1,pointer.x/width));
+          ty = Math.max(0,Math.min(1,pointer.y/height));
+          pointer = null;
+        }
         const dt = still ? 0 : Math.min(.07,(now-last)/1000);
         last=now;
         const ease = 1-Math.exp(-dt*10);
@@ -227,11 +263,15 @@
         gl.uniform1f(uniforms.pressure,press);
         gl.uniform2f(uniforms.mouse,x,y);
         gl.drawArrays(gl.TRIANGLES,0,3);
+        if (verify) {
+          if (!hasPicture()) return controller.abort();
+          verify = false;
+        }
         if (!canvas.isConnected) {
-          if (gl.isContextLost() || gl.getError() !== gl.NO_ERROR) return controller.abort();
           artwork.append(canvas);
           artwork.dataset.gpu="";
         }
+        if (!still) schedule();
       }
       frame=0;
       schedule();
